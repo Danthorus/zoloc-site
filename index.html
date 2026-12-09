@@ -3,105 +3,347 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZOLOC – Ta colocation d'animaux</title>
-<meta name="description" content="ZOLOC, le jeu mobile où tu construis une colocation pour des dizaines d'animaux : chambres, salles communes, bébés à la nurserie. Bientôt sur Android et iPhone.">
-<meta property="og:title" content="ZOLOC – Ta colocation d'animaux">
-<meta property="og:description" content="Construis la coloc la plus mignonne du monde. Bientôt sur Android et iPhone.">
-<meta property="og:image" content="https://zoloc.domaineduvalpendragon.fr/img/chien.webp">
-<link rel="icon" href="img/icone.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<title>ZOLOC – La coloc des animaux</title>
+<meta name="description" content="ZOLOC, le jeu mobile où tu construis une colocation pour plus de 80 animaux : chambres, salles communes, bébés à la nurserie, événements de saison. Gratuit sur Android, bientôt sur iPhone.">
+<meta name="theme-color" content="#0b0a2a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zoloc.domaineduvalpendragon.fr/">
+<meta property="og:title" content="ZOLOC – La coloc des animaux">
+<meta property="og:description" content="Construis la coloc la plus mignonne du monde et accueille plus de 80 colocataires.">
+<meta property="og:image" content="https://zoloc.domaineduvalpendragon.fr/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fonts/MochiyPopOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+
 <header class="haut">
-  <a class="marque" href="/"><img src="img/icone.svg" alt="" width="44" height="44">ZOLOC</a>
-  <nav><a href="#jeu">Le jeu</a><a href="#liste">Être prévenu</a></nav>
+  <a class="marque" href="/" aria-label="ZOLOC, accueil">
+    <img src="img/icone-192.png" alt="" width="44" height="44">
+    <span class="logo" aria-hidden="true"><span>Z</span><span>O</span><span>L</span><span>O</span><span>C</span></span>
+  </a>
+  <nav aria-label="Navigation principale">
+    <a href="#colocataires">Colocataires</a>
+    <a href="#jouer">Le jeu</a>
+    <a href="#salles">Salles</a>
+    <a href="#saisons">Saisons</a>
+    <a class="bouton" href="https://play.google.com/store/apps/details?id=fr.zoloc.game">Jouer gratuitement</a>
+  </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-texte">
-      <p class="badge">Bientôt sur Android et iPhone</p>
-      <h1>Ta colocation<br>d'animaux</h1>
-      <p class="intro">Construis des chambres, accueille des dizaines de colocataires, réponds à leurs envies et regarde ta coloc grandir. Un jeu doux, sans pub imposée.</p>
-      <a class="bouton" href="#liste">Prévenez-moi à la sortie</a>
-    </div>
-    <div class="hero-animaux" aria-hidden="true">
-      <img src="img/chien.webp" alt="" class="a1">
-      <img src="img/chat.webp" alt="" class="a2">
-      <img src="img/panda.webp" alt="" class="a3">
+
+  <!-- En-tête : la coloc vue de la rue, la nuit -->
+  <section class="ciel" aria-labelledby="titre">
+    <div class="hero">
+      <div>
+        <p class="etiquette">Disponible sur Android · iPhone très bientôt</p>
+        <h1 id="titre">La coloc la plus <em>mignonne</em> du monde.</h1>
+        <p class="chapeau">Construis un immeuble chambre après chambre, accueille <strong>plus de 80 colocataires</strong> et fais-les vivre ensemble : bains, siestes, parties d'arcade… et des bébés à la nurserie.</p>
+        <div class="boutons">
+          <a class="bouton" href="https://play.google.com/store/apps/details?id=fr.zoloc.game">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>
+            <span><small>Gratuit sur</small>Google Play</span>
+          </a>
+          <span class="bouton bouton--bientot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.3a9.6 9.6 0 0 0 1.3-2.6s-2.3-.9-2.3-4ZM14.2 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.8 1 .1 2-.5 2.7-1.3Z"/></svg>
+            <span><small>Bientôt sur</small>l'App Store</span>
+          </span>
+        </div>
+        <ul class="chiffres">
+          <li><b data-especes>80+</b><span>colocataires</span></li>
+          <li><b>15+</b><span>salles communes</span></li>
+          <li><b>0</b><span>pub imposée</span></li>
+        </ul>
+      </div>
+
+      <div class="immeuble" aria-hidden="true">
+        <div class="toit">
+          <div class="fanions"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="enseigne">ZO<span>LOC</span></div>
+        </div>
+        <div class="facade">
+          <div class="piece"><img src="img/salles/arcade.webp" alt="" width="960" height="400">
+            <div class="habitant" style="--h:7cqw;--d:22cqw;--retard:-3s"><img src="img/animaux/hamster.webp" alt=""></div></div>
+          <div class="piece"><img src="img/salles/toilettage.webp" alt="" width="960" height="400">
+            <div class="habitant" style="--h:9cqw;--d:20cqw;--retard:-9s"><img src="img/animaux/chat.webp" alt=""></div></div>
+          <div class="piece"><img src="img/salles/cuisine.webp" alt="" width="960" height="400">
+            <div class="habitant" style="--h:11cqw;--d:16cqw;--retard:-6s"><img src="img/animaux/panda.webp" alt=""></div></div>
+          <div class="piece"><img src="img/salles/bain.webp" alt="" width="960" height="400">
+            <div class="habitant" style="--h:8cqw;--d:10cqw;--retard:-1s"><img src="img/animaux/loutre.webp" alt=""></div></div>
+          <div class="piece"><img src="img/salles/renard_double.webp" alt="" width="960" height="400">
+            <div class="habitant" style="--h:10cqw;--d:20cqw;--retard:-11s"><img src="img/animaux/renard.webp" alt=""></div></div>
+          <div class="piece"><img src="img/salles/jouets.webp" alt="" width="960" height="400">
+            <div class="habitant" style="--h:10cqw;--d:8cqw;--retard:-4s"><img src="img/animaux/chien.webp" alt=""></div></div>
+        </div>
+        <div class="trottoir"></div>
+        <img class="mascotte" src="img/animaux/girafe.webp" alt="">
+        <p class="bulle">Bienvenue à la coloc !</p>
+      </div>
     </div>
   </section>
 
-  <section id="jeu" class="cartes">
-    <article>
-      <img src="img/renard.webp" alt="Un renard colocataire">
-      <h2>Plus de 50 animaux</h2>
-      <p>Chien, renard, panda, girafe, baleine… chacun a sa chambre, son caractère et ses salles préférées.</p>
-    </article>
-    <article>
-      <img src="img/koala.webp" alt="Un koala colocataire">
-      <h2>Une coloc vivante</h2>
-      <p>Tes colocataires se promènent, demandent un bain ou une partie de jeu, et rapportent des zolocs.</p>
-    </article>
-    <article>
-      <img src="img/chat.webp" alt="Un chat colocataire">
-      <h2>Des bébés à la nurserie</h2>
-      <p>Deux chambres du même animal ? Un bébé naît, grandit, puis emménage dans une chambre offerte.</p>
-    </article>
+  <!-- Le défilé des colocataires -->
+  <section class="defile" id="colocataires" aria-labelledby="titre-colocs">
+    <div class="contenu">
+      <div class="intro-section apparait">
+        <span class="surtitre">Ils cherchent une chambre</span>
+        <h2 id="titre-colocs">Du hamster au dragon, <span data-especes>plus de 80</span> colocataires.</h2>
+        <p>Chiens, capybaras, narvals, kitsunes, phénix… Chacun a son caractère, sa chambre décorée sur mesure et trois salles préférées. Les plus rares rapportent le plus de zolocs.</p>
+      </div>
+      <ul class="raretes" aria-label="Raretés">
+        <li style="--c: var(--commun)"><b data-rang="commun">15</b> communs</li>
+        <li style="--c: var(--insolite)"><b data-rang="peu_commun">34</b> insolites</li>
+        <li style="--c: var(--rare)"><b data-rang="rare">16</b> rares</li>
+        <li style="--c: var(--legendaire)"><b data-rang="legendaire">18</b> légendaires</li>
+      </ul>
+    </div>
+    <div class="piste">
+      <ul class="cortege" id="cortege" aria-label="Quelques colocataires"></ul>
+    </div>
   </section>
 
-  <section id="liste" class="liste">
-    <h2>Sois prévenu le jour de la sortie</h2>
-    <p>Un seul e-mail à la sortie, puis les grandes nouveautés. Désinscription en un clic.</p>
-    <form id="form-liste" novalidate>
-      <label class="cache" for="email">Adresse e-mail</label>
-      <input id="email" name="email" type="email" autocomplete="email" placeholder="ton@email.fr" required>
-      <input class="cache" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="bouton" type="submit">M'inscrire</button>
-    </form>
-    <p id="message" role="status"></p>
-    <p class="petit">En t'inscrivant, tu acceptes de recevoir ces e-mails. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+  <!-- Comment ça marche, étage par étage -->
+  <section class="etages" id="jouer" aria-labelledby="titre-jeu">
+    <div class="contenu">
+      <div class="intro-section apparait">
+        <span class="surtitre">Visite de la coloc</span>
+        <h2 id="titre-jeu">Un étage de plus, une famille qui grandit.</h2>
+        <p>On démarre avec un chien et une chambre. Quelques semaines plus tard, c'est un immeuble entier qui ronronne, barrit et cancane.</p>
+      </div>
+
+      <article class="etage apparait">
+        <div class="etage-texte">
+          <p class="numero"><b>1</b>Construis</p>
+          <h3>Bâtis la coloc de tes rêves.</h3>
+          <p>Chambres, salle de bain, cuisine, clinique vétérinaire, arcade, plage… <strong>Chaque pièce agrandit l'immeuble</strong> et fait grimper tes revenus en zolocs.</p>
+          <ul class="puces">
+            <li>Des chambres décorées pour chaque espèce</li>
+            <li>Des salles communes de plus en plus folles</li>
+            <li>Ta coloc gagne des zolocs même quand tu n'es pas là</li>
+          </ul>
+        </div>
+        <div class="scene" style="--lueur: rgba(255, 213, 74, 0.35)">
+          <div class="telephone" style="--penche: 4deg"><img src="img/ecrans/05_construction.webp" alt="Écran Construire : chambres du panda, du koala, de la tortue et de la girafe" width="600" height="1300" loading="lazy"></div>
+          <img class="autocollant" src="img/animaux/elephant.webp" alt="" style="--h:150px; left:-4%; bottom:4%" loading="lazy">
+        </div>
+      </article>
+
+      <article class="etage etage--inverse apparait">
+        <div class="etage-texte">
+          <p class="numero"><b>2</b>Prends soin</p>
+          <h3>Chaque colocataire a ses petites manies.</h3>
+          <p>Un nom, une ancienneté qui monte, et <strong>trois salles préférées</strong>. Envoie-le jouer, se baigner ou faire la sieste : plus la salle est rare, plus le bonus est gros.</p>
+          <ul class="puces">
+            <li>Des bulles d'envie à satisfaire</li>
+            <li>Des colocataires qui se baladent pour de vrai</li>
+            <li>Deux chambres voisines ? Réunis le couple</li>
+          </ul>
+        </div>
+        <div class="scene" style="--lueur: rgba(255, 79, 154, 0.4)">
+          <div class="telephone" style="--penche: -5deg"><img src="img/ecrans/02_colocataire.webp" alt="Fiche de Cannelle, une chienne, avec son ancienneté et ses activités préférées" width="600" height="1300" loading="lazy"></div>
+          <p class="pastille" style="right:2%; top:16%"><b>+25 %</b>de bonus en salle rare</p>
+        </div>
+      </article>
+
+      <article class="etage apparait">
+        <div class="etage-texte">
+          <p class="numero"><b>3</b>Agrandis la famille</p>
+          <h3>Des bébés à la nurserie.</h3>
+          <p>Deux chambres du même animal ? <strong>Un bébé naît</strong>, grandit au biberon, puis emménage dans une chambre offerte qui rapporte comme les autres.</p>
+          <ul class="puces">
+            <li>Donne-lui le biberon quand il le réclame</li>
+            <li>Il grandit, puis prend sa propre chambre</li>
+          </ul>
+        </div>
+        <div class="scene" style="--lueur: rgba(63, 230, 255, 0.35)">
+          <div class="telephone" style="--penche: 3deg"><img src="img/ecrans/03_nurserie.webp" alt="Écran de la nurserie avec les bébés possibles" width="600" height="1300" loading="lazy"></div>
+          <img class="autocollant" src="img/animaux/koala.webp" alt="" style="--h:120px; right:2%; bottom:8%" loading="lazy">
+        </div>
+      </article>
+
+      <article class="etage etage--inverse apparait">
+        <div class="etage-texte">
+          <p class="numero"><b>4</b>Progresse</p>
+          <h3>Un carnet de quêtes pour te guider.</h3>
+          <p>Accueille de nouveaux colocataires, ramasse tes zolocs, construis : <strong>chaque quête rapporte</strong> zolocs, globes et expérience pour débloquer les espèces suivantes.</p>
+        </div>
+        <div class="scene" style="--lueur: rgba(122, 92, 255, 0.5)">
+          <div class="telephone" style="--penche: -3deg"><img src="img/ecrans/04_quetes.webp" alt="Carnet de quêtes" width="600" height="1300" loading="lazy"></div>
+          <img class="autocollant" src="img/animaux/hibou.webp" alt="" style="--h:110px; left:6%; top:6%" loading="lazy">
+        </div>
+      </article>
+    </div>
   </section>
+
+  <!-- Galerie des salles -->
+  <section class="salles" id="salles" aria-labelledby="titre-salles">
+    <div class="contenu">
+      <div class="salles-tete">
+        <div class="intro-section apparait">
+          <span class="surtitre">Les parties communes</span>
+          <h2 id="titre-salles">Des salles qui donnent envie d'emménager.</h2>
+          <p>Chacune a son décor, son ambiance et une activité que certains colocataires adorent.</p>
+        </div>
+        <div class="fleches">
+          <button type="button" data-defile="-1" aria-label="Salles précédentes">←</button>
+          <button type="button" data-defile="1" aria-label="Salles suivantes">→</button>
+        </div>
+      </div>
+    </div>
+    <ul class="ruban" id="ruban">
+      <li class="salle"><figure><img src="img/salles/plage.webp" alt="La plage" loading="lazy"><figcaption><b>Plage</b><span>Bronzette</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/arcade.webp" alt="La salle d'arcade" loading="lazy"><figcaption><b>Salle d'arcade</b><span>Jeux vidéo</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/ski.webp" alt="Le chalet au ski" loading="lazy"><figcaption><b>Chalet au ski</b><span>Glisse</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/hopital.webp" alt="La clinique vétérinaire" loading="lazy"><figcaption><b>Clinique vétérinaire</b><span>Visite chez le véto</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/data_center.webp" alt="Le cyber center" loading="lazy"><figcaption><b>Cyber center</b><span>Wifi</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/port.webp" alt="Le port de pêche" loading="lazy"><figcaption><b>Port de pêche</b><span>Pêche</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/equestre.webp" alt="La salle de bal" loading="lazy"><figcaption><b>Salle de bal</b><span>Danse</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/ecole.webp" alt="L'école" loading="lazy"><figcaption><b>École</b><span>Leçons</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/sport.webp" alt="La salle de sport" loading="lazy"><figcaption><b>Salle de sport</b><span>Sport</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/garage.webp" alt="La galerie d'art" loading="lazy"><figcaption><b>Galerie d'art</b><span>Balade</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/grenier_commun.webp" alt="Le grenier commun" loading="lazy"><figcaption><b>Grenier commun</b><span>Sieste</span></figcaption></figure></li>
+      <li class="salle"><figure><img src="img/salles/nurserie.webp" alt="La nurserie" loading="lazy"><figcaption><b>Nurserie</b><span>Bébés</span></figcaption></figure></li>
+    </ul>
+  </section>
+
+  <!-- Événements de saison -->
+  <section class="saisons" id="saisons" aria-labelledby="titre-saisons">
+    <div class="contenu">
+      <div class="intro-section apparait">
+        <span class="surtitre">Toute l'année</span>
+        <h2 id="titre-saisons">Un lot à chaque saison.</h2>
+        <p>Des quêtes spéciales, une salle à décorer et des colocataires introuvables le reste de l'année. Quand le lot se termine, ce que tu as débloqué reste chez toi.</p>
+      </div>
+      <div class="grille-saisons">
+        <article class="saison apparait" style="--accent: #3fd0ff" data-du="12-01" data-au="01-06">
+          <div class="saison-image">
+            <img src="img/salles/atelier_noel.webp" alt="L'atelier du Père Noël" loading="lazy">
+            <img class="autocollant" src="img/animaux/renne.webp" alt="" style="--h:110px; left:6%" loading="lazy">
+            <img class="autocollant" src="img/animaux/ours_noel.webp" alt="" style="--h:96px; right:6%" loading="lazy">
+          </div>
+          <div class="saison-texte">
+            <span class="dates">1er décembre → 6 janvier</span>
+            <h3>Lot de Noël</h3>
+            <p>Touche le sapin du salon, attrape les flocons et débloque le renne, l'ours polaire de Noël et le dragon du givre.</p>
+          </div>
+        </article>
+        <article class="saison apparait" style="--accent: #ff8a3d" data-du="01-07" data-au="02-10">
+          <div class="saison-image">
+            <img src="img/salles/salle_lanternes.webp" alt="La salle des lanternes" loading="lazy" style="object-position: 50% 40%">
+            <img class="autocollant" src="img/animaux/panda_roux.webp" alt="" style="--h:90px; left:6%" loading="lazy">
+            <img class="autocollant" src="img/animaux/dragon_chinois.webp" alt="" style="--h:110px; right:4%" loading="lazy">
+          </div>
+          <div class="saison-texte">
+            <span class="dates">7 janvier → 10 février</span>
+            <h3>Nouvel An lunaire</h3>
+            <p>Allume les lanternes et accueille le panda roux puis le dragon chinois.</p>
+          </div>
+        </article>
+        <article class="saison apparait" style="--accent: #ff7ac0" data-du="02-11" data-au="03-07">
+          <div class="saison-image">
+            <img src="img/salles/salon_calins.webp" alt="Le salon des câlins" loading="lazy">
+            <img class="autocollant" src="img/animaux/inseparable.webp" alt="" style="--h:80px; left:8%" loading="lazy">
+            <img class="autocollant" src="img/animaux/cygne.webp" alt="" style="--h:100px; right:6%" loading="lazy">
+          </div>
+          <div class="saison-texte">
+            <span class="dates">11 février → 7 mars</span>
+            <h3>Saint-Valentin</h3>
+            <p>Ouvre le salon des câlins et réunis les couples d'inséparables et de cygnes.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Entre amis -->
+  <section class="amis" aria-labelledby="titre-amis">
+    <div class="contenu">
+      <div class="etage apparait">
+        <div class="etage-texte">
+          <span class="surtitre">Entre amis</span>
+          <h2 id="titre-amis">Fais visiter ta coloc.</h2>
+          <p>Choisis un pseudo, grimpe au <strong>classement</strong> et ajoute tes amis avec leur code. Tu peux visiter leur coloc, et eux la tienne.</p>
+          <p>Partage ton code : <strong>ton filleul reçoit 20 globes</strong> et vous devenez amis.</p>
+          <ul class="puces">
+            <li>Profil en ligne facultatif, sans e-mail ni compte</li>
+            <li>Classement général et classement entre amis</li>
+            <li>Signaler ou bloquer un joueur en un geste</li>
+          </ul>
+        </div>
+        <div class="scene" style="--lueur: rgba(255, 213, 74, 0.3)">
+          <div class="telephone" style="--penche: 4deg"><img src="img/ecrans/01_coloc.webp" alt="Une coloc complète vue de face, avec 44 colocataires" width="600" height="1300" loading="lazy"></div>
+          <p class="ticket" style="left:-2%; bottom:14%"><small>Code ami</small><b>K7Q2PZ</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promesses -->
+  <section class="promesses" aria-labelledby="titre-promesses">
+    <div class="contenu">
+      <div class="intro-section apparait">
+        <span class="surtitre">Un jeu doux</span>
+        <h2 id="titre-promesses">Joue à ton rythme, vraiment.</h2>
+      </div>
+      <ul class="grille-promesses">
+        <li class="promesse apparait" style="--accent: var(--vert)">
+          <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span>
+          <h3>Aucune pub imposée</h3>
+          <p>Une pub ne s'affiche que si tu la choisis, contre une récompense.</p>
+        </li>
+        <li class="promesse apparait" style="--accent: var(--cyan)">
+          <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
+          <h3>Ta coloc ne dort jamais</h3>
+          <p>Tes colocataires gagnent des zolocs pendant ton absence. À ton retour, tout t'attend.</p>
+        </li>
+        <li class="promesse apparait" style="--accent: var(--or)">
+          <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/></svg></span>
+          <h3>Gratuit, pour de vrai</h3>
+          <p>Tous les colocataires se débloquent en jouant. Les achats sont facultatifs.</p>
+        </li>
+        <li class="promesse apparait" style="--accent: var(--rose-doux)">
+          <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></span>
+          <h3>En quatre langues</h3>
+          <p>Français, English, Español et Português.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Appel final -->
+  <section class="final" aria-labelledby="titre-final">
+    <div class="carte-finale apparait">
+      <div class="arche"><img src="img/accueil.webp" alt="La girafe, mascotte de ZOLOC, dans une rue fleurie" width="768" height="1344" loading="lazy"></div>
+      <div>
+        <span class="surtitre">Ta chambre est prête</span>
+        <h2 id="titre-final">La coloc t'attend.</h2>
+        <p>Télécharge ZOLOC gratuitement et accueille ton premier colocataire ce soir.</p>
+        <div class="boutons">
+          <a class="bouton" href="https://play.google.com/store/apps/details?id=fr.zoloc.game">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>
+            <span><small>Gratuit sur</small>Google Play</span>
+          </a>
+          <span class="bouton bouton--bientot"><span><small>Bientôt sur</small>l'App Store</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <a href="confidentialite.html">Confidentialité</a>
   <a href="conditions.html">Conditions</a>
   <a href="mentions-legales.html">Mentions légales</a>
-  <a href="mailto:contactzoloc@domaineduvalpendragon.fr">contactzoloc@domaineduvalpendragon.fr</a>
+  <a href="mailto:contactzoloc@domaineduvalpendragon.fr">Nous écrire</a>
+  <p class="copyright">© 2026 Domaine du Val Pendragon · ZOLOC</p>
 </footer>
 
-<script>
-// Liste d'attente : envoyée à la fonction Supabase « liste-attente » (supabase/functions/liste-attente)
-const FONCTION = "https://tfrrqmgrkjrjnckbmirs.supabase.co/functions/v1/liste-attente";
-const form = document.getElementById("form-liste");
-const msg = document.getElementById("message");
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const email = form.email.value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    msg.textContent = "Cette adresse e-mail ne semble pas valide.";
-    return;
-  }
-  const bouton = form.querySelector("button");
-  bouton.disabled = true;
-  msg.textContent = "Inscription…";
-  try {
-    const r = await fetch(FONCTION, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({email, site: form.site.value, langue: navigator.language || "fr"}),
-    });
-    msg.textContent = r.ok ? "C'est noté ! Vérifie ta boîte mail." : "Oups, réessaie dans un instant.";
-    if (r.ok) form.reset();
-  } catch {
-    msg.textContent = "Oups, réessaie dans un instant.";
-  }
-  bouton.disabled = false;
-});
-</script>
+<script src="js/colocataires.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
