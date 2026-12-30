@@ -73,7 +73,17 @@
     blocs.forEach(function (b) { obs.observe(b); });
   }
 
+  // Sur iPhone et iPad, le bouton du haut mène à TestFlight et non à Google Play.
+  function boutonDuHaut() {
+    var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);   // un iPad se présente comme un Mac
+    var haut = document.querySelector(".haut .bouton");
+    var iphone = document.querySelector(".bouton--iphone");
+    if (apple && haut && iphone) haut.href = iphone.href;
+  }
+
   chiffres();
+  boutonDuHaut();
   galerie();
   saisonEnCours();
   apparitions();

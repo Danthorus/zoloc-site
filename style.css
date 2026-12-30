@@ -167,15 +167,12 @@ a { color: inherit; }
 .bouton svg { width: 22px; height: 22px; flex: none; }
 .bouton small { display: block; font-size: 0.72rem; font-weight: 500; opacity: 0.9; letter-spacing: 0.04em; text-transform: uppercase; }
 
-.bouton--bientot {
-  --fond: rgba(255, 255, 255, 0.06);
-  --bord: rgba(255, 255, 255, 0.08);
-  --halo: transparent;
-  color: var(--texte-doux);
-  border: 2px dashed rgba(169, 166, 212, 0.35);
-  box-shadow: none; cursor: default; text-shadow: none;
+.bouton--iphone {
+  --fond: linear-gradient(180deg, #ffffff, #dcd8ff);
+  --bord: #9a92dc;
+  --halo: rgba(122, 92, 255, 0.35);
+  color: var(--nuit-2); text-shadow: none;
 }
-.bouton--bientot:hover, .bouton--bientot:active { transform: none; box-shadow: none; filter: none; }
 
 .boutons { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 
