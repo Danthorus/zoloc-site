@@ -1,0 +1,189 @@
+/* La rue du jeu : bâtiments, passants, métro, défilé, Dinoloc et Monde perdu. Couleurs et polices : style.css. */
+
+:root {
+  --jade: #3fae7c;
+  --jade-nuit: #0f3a33;
+  --sable: #ffe9bd;
+  --terre: #4a2a14;
+  --glace: #d9f1fb;
+  --glace-vive: #8fd8f5;
+  --encre: #10264a;
+  --epaisseur: clamp(10px, 2vw, 22px);
+}
+
+/* ---------- Bâtiments ---------- */
+
+.batiment { position: relative; margin: 0 auto; }
+.toit { display: block; width: 107%; max-width: none; height: auto; margin: 0 -3.5% -1.2%; position: relative; z-index: 2; pointer-events: none; }
+.murs {
+  position: relative;
+  display: grid; gap: 7px;
+  padding: 7px var(--epaisseur);
+  background:
+    var(--mur) left top / var(--epaisseur) auto repeat-y,
+    var(--mur) right top / var(--epaisseur) auto repeat-y,
+    #2a1a12;
+}
+.batiment--coloc { --mur: url("img/batiments/cote_coloc.webp"); width: min(470px, 100%); }
+.batiment--coloc .murs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.piece {
+  position: relative; overflow: hidden;
+  display: block; width: 100%; padding: 0; margin: 0; border: 0;
+  background: #14110f;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+.piece > img { width: 100%; height: 100%; object-fit: cover; }
+.piece--1 { aspect-ratio: 1.2; }
+.piece--2 { aspect-ratio: 2.42; grid-column: span 2; }
+
+.marcheur { position: absolute; left: 0; max-width: none; z-index: 1; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35)); }
+.batiment .marcheur { cursor: pointer; }
+
+.ramasse {
+  position: absolute; top: 8%; right: 5%; z-index: 3;
+  width: 44px; height: 44px; padding: 5px;
+  border: 0; background: none; cursor: pointer;
+  opacity: 0; visibility: hidden; transform: scale(0.3);
+  transition: opacity 0.25s, transform 0.4s var(--doux), visibility 0s 0.25s;
+}
+.ramasse.prete { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; animation: flotte 1.8s ease-in-out 0.4s infinite alternate; }
+.ramasse img { width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)); }
+@keyframes flotte { to { transform: translateY(-6px); } }
+
+.envol { position: absolute; bottom: 45%; z-index: 4; width: 34px !important; height: auto !important; margin-left: -17px; pointer-events: none; animation: envol 0.9s var(--doux) forwards; }
+@keyframes envol { from { opacity: 1; transform: scale(0.5); } 60% { opacity: 1; } to { opacity: 0; transform: translateY(-80px) scale(1.15); } }
+
+.compteur {
+  position: absolute; z-index: 4; left: 50%; top: 0; transform: translate(-50%, -30%);
+  display: flex; align-items: center; gap: 8px;
+  margin: 0; padding: 6px 18px 6px 8px; border-radius: 999px;
+  background: var(--creme); color: var(--noyer);
+  font-weight: 600; font-size: 1rem; white-space: nowrap;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+}
+.compteur img { width: 28px; height: auto; }
+.compteur b { font: 400 1.15rem / 1 var(--titre); }
+
+/* ---------- La rue de nuit et le métro ---------- */
+
+.ciel--rue { background: linear-gradient(90deg, rgba(11, 10, 42, 0.82), rgba(11, 10, 42, 0.25) 60%, rgba(11, 10, 42, 0.1)), url("img/batiments/nuit.webp") 50% 20% / cover, var(--nuit); overflow: hidden; }
+.ciel--rue .hero { align-items: end; padding-bottom: 0; padding-top: clamp(24px, 2.6vw, 40px); }
+.ciel--rue .hero > div:first-child { position: relative; z-index: 4; align-self: center; padding-bottom: 40px; }
+.etiquette a { text-decoration: none; }
+.etiquette a:hover { text-decoration: underline; }
+
+.rue { position: relative; height: 110px; background: url("img/batiments/rue.webp") 0 0 / auto 100% repeat-x; box-shadow: inset 0 10px 14px -8px rgba(0, 0, 0, 0.6); }
+.passants { position: absolute; inset: 0 0 46px; z-index: 3; pointer-events: none; }
+.lampadaire { position: absolute; bottom: 72px; height: 260px; width: auto; z-index: 1; filter: drop-shadow(0 0 26px rgba(255, 200, 90, 0.55)); }
+.metro { position: relative; height: clamp(130px, 17vw, 210px); overflow: hidden; background: url("img/batiments/metro.webp") 0 0 / auto 100% repeat-x; }
+.metro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 30%, transparent 80%, rgba(29, 27, 110, 0.8)); pointer-events: none; }
+.rame { position: absolute; left: 0; bottom: 7%; height: 62%; width: auto; max-width: none; animation: metro 16s linear infinite; }
+@keyframes metro {
+  0% { transform: translateX(-110%); animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }
+  28%, 52% { transform: translateX(calc(50vw - 50%)); animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.4); }
+  80%, 100% { transform: translateX(110vw); }
+}
+
+/* ---------- Le défilé ---------- */
+
+.piste { position: relative; overflow: hidden; margin-top: 10px; }
+.cortege { position: relative; height: 250px; }
+.cortege::after { content: ""; position: absolute; inset: auto 0 34px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.18); }
+.legende { position: absolute; left: 0; bottom: 6px; font-weight: 500; font-size: 0.9rem; color: var(--texte-doux); white-space: nowrap; }
+
+/* ---------- Annonces ---------- */
+
+.annonce { max-width: 720px; }
+.annonce p:not(.tampon) { font-size: 1.2rem; margin: 0; max-width: 54ch; }
+.annonce h2 { font-size: clamp(2.3rem, 1.4rem + 3.8vw, 4.4rem); }
+.tampon { display: inline-block; margin: 0 0 22px; padding: 9px 16px; border-radius: 10px; font: 400 0.95rem / 1 var(--titre); transform: rotate(-2deg); }
+.tampon--jade { background: var(--jade-nuit); color: #a6f3cd; }
+.tampon--glace { background: var(--encre); color: var(--glace-vive); }
+
+.cles { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 4vw, 56px); }
+.cles li { display: grid; align-content: start; gap: 8px; }
+.cles b { display: flex; align-items: center; gap: 10px; min-height: 48px; font: 400 1.35rem / 1.2 var(--titre); }
+.cles b img { width: 46px; height: auto; }
+
+/* ---------- La Dinoloc ---------- */
+
+.dinoloc { color: var(--terre); background: linear-gradient(180deg, rgba(255, 233, 189, 0) 0, rgba(255, 233, 189, 0.2) 420px, var(--sable) 900px), url("img/batiments/desert.webp") 50% 0 / 100% auto no-repeat, var(--sable); }
+.dinoloc .annonce { padding: clamp(20px, 3vw, 36px); margin-left: calc(-1 * clamp(0px, 3vw, 36px)); border-radius: 28px; background: rgba(255, 246, 224, 0.88); }
+.batiment--dinos { --mur: url("img/batiments/cote_dinos.webp"); margin-top: clamp(36px, 5vw, 70px); }
+.piece--hall { height: clamp(190px, 21vw, 270px); }
+.rex { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(56px, 7vw, 100px); }
+.rex .piece { aspect-ratio: 1.834; border: 8px solid #a9672f; border-radius: 14px; box-shadow: 0 14px 0 rgba(74, 42, 20, 0.22); }
+.rex .marcheur { cursor: pointer; }
+.rex h3 { font: 400 clamp(1.8rem, 1.2rem + 2vw, 2.9rem) / 1.1 var(--titre); margin: 0 0 16px; }
+.rex p { margin: 0 0 22px; font-size: 1.12rem; }
+.noms { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.noms li { padding: 6px 14px; border-radius: 8px; background: var(--jade-nuit); color: #d9ffe9; font-weight: 500; }
+.noms li:last-child { background: none; color: inherit; padding-left: 4px; }
+
+/* ---------- Le Monde perdu ---------- */
+
+.monde { color: var(--encre); background: linear-gradient(180deg, rgba(217, 241, 251, 0) 420px, var(--glace) 1000px), url("img/batiments/neige.webp") 50% -42vw / 100% auto, var(--glace); background-size: auto, 100% auto, auto; background-repeat: no-repeat; }
+.monde .annonce { padding: clamp(20px, 3vw, 36px); margin-left: calc(-1 * clamp(0px, 3vw, 36px)); border-radius: 28px; background: rgba(240, 251, 255, 0.9); }
+.degel { margin-top: 40px; }
+.degel-aide { display: flex; align-items: center; gap: 14px; width: fit-content; margin: 0 auto 26px; padding: 10px 24px 10px 14px; border-radius: 20px; background: var(--encre); color: #fff; line-height: 1.35; position: relative; z-index: 3; }
+.degel-aide img { width: 54px; height: auto; flex: none; }
+.degel-aide > span > span { display: block; color: var(--glace-vive); }
+
+.batiment--perdu { --dehors: 0; --mur: url("img/batiments/cote_perdu.webp"); }
+.toits { position: relative; }
+.toit--gele { position: absolute; left: 0; top: 0; opacity: calc(1 - var(--dehors)); transition: opacity 1.2s; }
+.batiment--perdu .murs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.batiment--perdu .piece { height: auto; }
+.batiment--perdu .piece--1 { aspect-ratio: auto; }
+.batiment--perdu .piece--2 { aspect-ratio: 2.42; }
+.piece--3 { grid-column: span 3; aspect-ratio: 3.63; }
+.piece--foyer { grid-column: 1 / -1; aspect-ratio: 4.8; }
+.batiment--perdu .piece--1 > img:first-child { position: absolute; inset: 0; }
+
+.gelee { cursor: pointer; font: inherit; }
+.gelee:hover { box-shadow: 0 0 0 3px var(--or); z-index: 3; }
+.gelee > img:first-child { transition: filter 1.2s; }
+.gelee[data-etape="0"] > img:first-child { filter: blur(5px) brightness(0.72) saturate(0.25) sepia(0.4) hue-rotate(165deg) saturate(1.8); }
+.gelee[data-etape="1"] > img:first-child { filter: blur(1.5px) brightness(0.85) saturate(0.6); }
+.dormeur { position: absolute; inset: 0; transition: filter 1.2s, opacity 1.2s; }
+.gelee[data-etape="0"] .dormeur { filter: brightness(0) blur(3px); opacity: 0.6; }
+.gelee[data-etape="1"] .dormeur { filter: brightness(0.75) saturate(0.4) hue-rotate(20deg); }
+.piece > .glace { position: absolute; inset: 0; z-index: 2; object-fit: fill; opacity: 0; transition: opacity 1.1s; pointer-events: none; }
+.gelee[data-etape="0"] .glace--0, .gelee[data-etape="1"] .glace--1 { opacity: 1; }
+.gelee[data-etape="2"] .glace--2 { animation: fonte 3.5s ease-out forwards; }
+@keyframes fonte { 0%, 40% { opacity: 1; } to { opacity: 0; } }
+
+.feu { position: absolute; left: 29.6%; bottom: 4%; width: 22%; aspect-ratio: 1; transform: translateX(-50%); background: radial-gradient(circle, rgba(255, 190, 80, 0.6), rgba(255, 130, 40, 0.22) 40%, transparent 68%); mix-blend-mode: screen; animation: braise 1.7s ease-in-out infinite alternate; }
+@keyframes braise { 0% { opacity: 0.55; } 35% { opacity: 0.95; } 60% { opacity: 0.7; } to { opacity: 1; } }
+.niveau-monde { margin: 44px 0 0; font-size: 1.15rem; }
+
+/* ---------- Adaptations ---------- */
+
+@media (max-width: 1080px) {
+  .haut nav a:not(.bouton) { padding: 8px 9px; font-size: 0.95rem; }
+}
+@media (max-width: 900px) {
+  .ciel--rue { background: linear-gradient(180deg, rgba(11, 10, 42, 0.8), rgba(11, 10, 42, 0.2) 70%), url("img/batiments/nuit.webp") 50% 100% / cover, var(--nuit); }
+  .ciel--rue .hero { gap: 12px; }
+  .lampadaire { display: none; }
+  .rex { grid-template-columns: 1fr; }
+  .cles { grid-template-columns: 1fr; }
+  .cles b { min-height: 0; }
+}
+@media (max-width: 700px) {
+  .dinoloc { background-size: auto, auto 720px, auto; }
+  .monde { background-size: auto, auto 900px, auto; background-position: 0 0, 50% 0, 0 0; }
+  .dinoloc .annonce, .monde .annonce { margin-inline: 0; }
+  .batiment--perdu .murs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .batiment--perdu .piece--1 { aspect-ratio: 1.2; }
+  .batiment--perdu .piece--3, .batiment--perdu .piece--castor { grid-column: span 2; aspect-ratio: 2.42; }
+  .piece--foyer { aspect-ratio: 2.42; }
+  .piece--foyer > img { object-position: 24% 50%; }
+  .feu { left: 48%; width: 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piste { overflow-x: auto; }
+  .rame { transform: translateX(calc(50vw - 50%)); }
+}

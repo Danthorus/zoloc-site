@@ -4,302 +4,302 @@ window.COLOCATAIRES = [
   "id": "chien",
   "nom": "Chien",
   "rang": "commun",
-  "taille": 94.0,
+  "taille": 139.0,
   "ratio": 1.092
  },
  {
   "id": "chat",
   "nom": "Chat",
   "rang": "commun",
-  "taille": 87.0,
+  "taille": 129.0,
   "ratio": 1.058
  },
  {
   "id": "lapin",
   "nom": "Lapin",
   "rang": "commun",
-  "taille": 84.0,
+  "taille": 127.0,
   "ratio": 1.038
  },
  {
   "id": "hamster",
   "nom": "Hamster",
   "rang": "commun",
-  "taille": 57.0,
+  "taille": 95.0,
   "ratio": 1.254
  },
  {
   "id": "suricate",
   "nom": "Suricate",
   "rang": "commun",
-  "taille": 77.0,
+  "taille": 119.0,
   "ratio": 1.019
  },
  {
   "id": "paresseux",
   "nom": "Paresseux",
   "rang": "commun",
-  "taille": 99.0,
-  "ratio": 1.062
+  "taille": 129.0,
+  "ratio": 1.092
  },
  {
   "id": "poule",
   "nom": "Poule",
   "rang": "commun",
-  "taille": 95.0,
+  "taille": 134.0,
   "ratio": 0.858
  },
  {
   "id": "pangolin",
   "nom": "Pangolin",
   "rang": "rare",
-  "taille": 90.0,
-  "ratio": 1.031
+  "taille": 78.0,
+  "ratio": 3.0
  },
  {
   "id": "herisson",
   "nom": "Hérisson",
   "rang": "commun",
-  "taille": 68.0,
+  "taille": 113.0,
   "ratio": 1.127
  },
  {
   "id": "panda",
   "nom": "Panda",
   "rang": "legendaire",
-  "taille": 112.0,
-  "ratio": 1.204
+  "taille": 149.0,
+  "ratio": 1.127
  },
  {
   "id": "koala",
   "nom": "Koala",
   "rang": "rare",
-  "taille": 101.0,
-  "ratio": 0.992
+  "taille": 142.0,
+  "ratio": 0.938
  },
  {
   "id": "girafe",
   "nom": "Girafe",
   "rang": "legendaire",
-  "taille": 270.0,
+  "taille": 351.0,
   "ratio": 0.958
  },
  {
   "id": "renard",
   "nom": "Renard",
   "rang": "peu_commun",
-  "taille": 94.0,
+  "taille": 138.0,
   "ratio": 0.973
  },
  {
   "id": "loutre",
   "nom": "Loutre",
   "rang": "peu_commun",
-  "taille": 85.0,
+  "taille": 112.0,
   "ratio": 1.542
  },
  {
   "id": "raton",
   "nom": "Raton laveur",
   "rang": "peu_commun",
-  "taille": 89.0,
-  "ratio": 1.488
+  "taille": 114.0,
+  "ratio": 1.465
  },
  {
   "id": "lion",
   "nom": "Lion",
   "rang": "rare",
-  "taille": 115.0,
-  "ratio": 1.162
+  "taille": 145.0,
+  "ratio": 1.238
  },
  {
   "id": "tigre",
   "nom": "Tigre",
   "rang": "rare",
-  "taille": 113.0,
-  "ratio": 1.062
+  "taille": 163.0,
+  "ratio": 0.996
  },
  {
   "id": "elephant",
   "nom": "Éléphant",
   "rang": "legendaire",
-  "taille": 136.0,
-  "ratio": 1.112
+  "taille": 166.0,
+  "ratio": 1.35
  },
  {
   "id": "manchot",
   "nom": "Manchot",
   "rang": "peu_commun",
-  "taille": 113.0,
-  "ratio": 1.0
+  "taille": 121.0,
+  "ratio": 0.688
  },
  {
   "id": "flamant",
   "nom": "Flamant",
   "rang": "peu_commun",
-  "taille": 118.0,
-  "ratio": 0.769
+  "taille": 151.0,
+  "ratio": 0.742
  },
  {
   "id": "toucan",
   "nom": "Toucan",
   "rang": "peu_commun",
-  "taille": 97.0,
+  "taille": 107.0,
   "ratio": 1.265
  },
  {
   "id": "zebre",
   "nom": "Zèbre",
   "rang": "peu_commun",
-  "taille": 121.0,
+  "taille": 163.0,
   "ratio": 1.038
  },
  {
   "id": "lama",
   "nom": "Lama",
   "rang": "peu_commun",
-  "taille": 124.0,
+  "taille": 162.0,
   "ratio": 0.95
  },
  {
   "id": "capybara",
   "nom": "Capybara",
   "rang": "rare",
-  "taille": 97.0,
-  "ratio": 1.15
+  "taille": 138.0,
+  "ratio": 1.227
  },
  {
   "id": "kitsune",
   "nom": "Kitsune",
-  "rang": "legendaire",
-  "taille": 105.0,
+  "rang": "mythique",
+  "taille": 128.0,
   "ratio": 1.308
  },
  {
   "id": "licorne",
   "nom": "Licorne",
-  "rang": "legendaire",
-  "taille": 121.0,
+  "rang": "mythique",
+  "taille": 159.0,
   "ratio": 1.127
  },
  {
   "id": "phenix",
   "nom": "Phénix",
-  "rang": "legendaire",
-  "taille": 116.0,
-  "ratio": 0.931
+  "rang": "mythique",
+  "taille": 162.0,
+  "ratio": 0.923
  },
  {
   "id": "narval",
   "nom": "Narval",
   "rang": "legendaire",
-  "taille": 130.0,
+  "taille": 114.0,
   "ratio": 2.777
  },
  {
   "id": "griffon",
   "nom": "Griffon",
-  "rang": "legendaire",
-  "taille": 119.0,
+  "rang": "mythique",
+  "taille": 146.0,
   "ratio": 1.331
  },
  {
   "id": "dragon_feu",
   "nom": "Dragon de feu",
-  "rang": "legendaire",
-  "taille": 131.0,
-  "ratio": 1.238
+  "rang": "mythique",
+  "taille": 166.0,
+  "ratio": 1.223
  },
  {
   "id": "colibri",
   "nom": "Colibri",
   "rang": "rare",
-  "taille": 63.0,
+  "taille": 87.0,
   "ratio": 1.123
  },
  {
   "id": "hibou",
   "nom": "Hibou",
   "rang": "peu_commun",
-  "taille": 95.0,
+  "taille": 122.0,
   "ratio": 1.088
  },
  {
   "id": "baleine",
   "nom": "Baleine",
   "rang": "legendaire",
-  "taille": 130.0,
-  "ratio": 2.2
+  "taille": 136.0,
+  "ratio": 2.369
  },
  {
   "id": "orque",
   "nom": "Orque",
   "rang": "rare",
-  "taille": 130.0,
+  "taille": 136.0,
   "ratio": 2.081
  },
  {
   "id": "ours_polaire",
   "nom": "Ours polaire",
   "rang": "rare",
-  "taille": 122.0,
-  "ratio": 1.15
+  "taille": 160.0,
+  "ratio": 1.108
  },
  {
   "id": "alpaga",
   "nom": "Alpaga",
   "rang": "peu_commun",
-  "taille": 119.0,
-  "ratio": 0.792
+  "taille": 166.0,
+  "ratio": 0.742
  },
  {
   "id": "renne",
   "nom": "Renne du Père Noël",
   "rang": "rare",
-  "taille": 115.0,
+  "taille": 166.0,
   "ratio": 0.819
  },
  {
   "id": "ours_noel",
   "nom": "Ours polaire de Noël",
   "rang": "legendaire",
-  "taille": 125.0,
+  "taille": 146.0,
   "ratio": 1.319
  },
  {
   "id": "dragon_givre",
   "nom": "Dragon du givre polaire",
-  "rang": "legendaire",
-  "taille": 131.0,
+  "rang": "mythique",
+  "taille": 166.0,
   "ratio": 1.565
  },
  {
   "id": "panda_roux",
   "nom": "Panda roux",
   "rang": "rare",
-  "taille": 85.0,
+  "taille": 137.0,
   "ratio": 0.931
  },
  {
   "id": "dragon_chinois",
   "nom": "Dragon chinois",
-  "rang": "legendaire",
-  "taille": 131.0,
+  "rang": "mythique",
+  "taille": 166.0,
   "ratio": 1.635
  },
  {
   "id": "inseparable",
   "nom": "Inséparable",
   "rang": "rare",
-  "taille": 62.0,
+  "taille": 101.0,
   "ratio": 0.938
  },
  {
   "id": "cygne",
   "nom": "Cygne",
   "rang": "legendaire",
-  "taille": 115.0,
+  "taille": 140.0,
   "ratio": 1.008
  }
 ];
-window.ESPECES = {"total": 83, "rangs": {"commun": 15, "rare": 16, "peu_commun": 34, "legendaire": 18}};
+window.ESPECES = {"total": 145, "rangs": {"commun": 20, "rare": 35, "peu_commun": 49, "legendaire": 26, "mythique": 15}};

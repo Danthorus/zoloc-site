@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZOLOC – La coloc des animaux</title>
-<meta name="description" content="ZOLOC, le jeu mobile où tu construis une colocation pour plus de 80 animaux : chambres, salles communes, bébés à la nurserie, événements de saison. Gratuit sur Android, bientôt sur iPhone.">
+<meta name="description" content="ZOLOC, le jeu mobile où tu construis une colocation pour plus de 140 animaux et 40 dinosaures : chambres, salles communes, bébés à la nurserie, événements de saison. Gratuit sur Android, bientôt sur iPhone.">
 <meta name="theme-color" content="#0b0a2a">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zoloc.domaineduvalpendragon.fr/">
 <meta property="og:title" content="ZOLOC – La coloc des animaux">
-<meta property="og:description" content="Construis la coloc la plus mignonne du monde et accueille plus de 80 colocataires.">
+<meta property="og:description" content="Construis la coloc la plus mignonne du monde et accueille plus de 140 colocataires et 40 dinosaures.">
 <meta property="og:image" content="https://zoloc.domaineduvalpendragon.fr/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preload" href="fonts/MochiyPopOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="rue.css?v=1">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -27,8 +28,9 @@
   </a>
   <nav aria-label="Navigation principale">
     <a href="#colocataires">Colocataires</a>
+    <a href="#dinosaures">Dinosaures</a>
+    <a href="#monde-perdu">Monde perdu</a>
     <a href="#jouer">Le jeu</a>
-    <a href="#salles">Salles</a>
     <a href="#saisons">Saisons</a>
     <a class="bouton" href="https://play.google.com/store/apps/details?id=fr.zoloc.game">Jouer gratuitement</a>
   </nav>
@@ -37,12 +39,12 @@
 <main>
 
   <!-- En-tête : la coloc vue de la rue, la nuit -->
-  <section class="ciel" aria-labelledby="titre">
+  <section class="ciel ciel--rue" aria-labelledby="titre">
     <div class="hero">
       <div>
-        <p class="etiquette">Disponible sur Android · iPhone très bientôt</p>
+        <p class="etiquette"><a href="#dinosaures">Nouveau : les dinosaures emménagent</a></p>
         <h1 id="titre">La coloc la plus <em>mignonne</em> du monde.</h1>
-        <p class="chapeau">Construis un immeuble chambre après chambre, accueille <strong>plus de 80 colocataires</strong> et fais-les vivre ensemble : bains, siestes, parties d'arcade… et des bébés à la nurserie.</p>
+        <p class="chapeau">Construis un immeuble chambre après chambre, accueille <strong>plus de 140 colocataires</strong> et fais-les vivre ensemble : bains, siestes, parties d'arcade… et des bébés à la nurserie.</p>
         <div class="boutons">
           <a class="bouton" href="https://play.google.com/store/apps/details?id=fr.zoloc.game">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>
@@ -54,36 +56,42 @@
           </span>
         </div>
         <ul class="chiffres">
-          <li><b data-especes>80+</b><span>colocataires</span></li>
-          <li><b>15+</b><span>salles communes</span></li>
+          <li><b data-especes>140+</b><span>colocataires</span></li>
+          <li><b>40</b><span>dinosaures</span></li>
           <li><b>0</b><span>pub imposée</span></li>
         </ul>
       </div>
 
-      <div class="immeuble" aria-hidden="true">
-        <div class="toit">
-          <div class="fanions"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="enseigne">ZO<span>LOC</span></div>
+      <div class="batiment batiment--coloc" id="coloc" role="group" aria-label="La coloc : touche un animal ou ramasse les pièces">
+        <img class="toit" src="img/batiments/toit.webp" alt="" width="1300" height="297">
+        <div class="murs">
+          <p class="compteur" aria-live="polite"><img src="img/batiments/piece.webp" alt="" width="120" height="122"><b id="zolocs">0</b> zolocs</p>
+
+          <div class="piece piece--2" data-animaux="renard">
+            <img src="img/salles/renard_double.webp" alt="Forêt d'automne du renard" width="960" height="400">
+            <button class="ramasse" type="button" aria-label="Ramasser les zolocs"><img src="img/batiments/piece.webp" alt="" width="120" height="122"></button>
+          </div>
+          <div class="piece piece--1" data-animaux="chat">
+            <img src="img/salles/chat.webp" alt="Chambre du chat" width="640" height="533">
+            <button class="ramasse" type="button" aria-label="Ramasser les zolocs"><img src="img/batiments/piece.webp" alt="" width="120" height="122"></button>
+          </div>
+          <div class="piece piece--1" data-animaux="hamster">
+            <img src="img/salles/hamster.webp" alt="Chambre du hamster" width="640" height="533">
+            <button class="ramasse" type="button" aria-label="Ramasser les zolocs"><img src="img/batiments/piece.webp" alt="" width="120" height="122"></button>
+          </div>
+          <div class="piece piece--2" data-animaux="raton loutre">
+            <img src="img/salles/arcade.webp" alt="Salle d'arcade" width="960" height="400">
+            <button class="ramasse" type="button" aria-label="Ramasser les zolocs"><img src="img/batiments/piece.webp" alt="" width="120" height="122"></button>
+          </div>
         </div>
-        <div class="facade">
-          <div class="piece"><img src="img/salles/arcade.webp" alt="" width="960" height="400">
-            <div class="habitant" style="--h:7cqw;--d:22cqw;--retard:-3s"><img src="img/animaux/hamster.webp" alt=""></div></div>
-          <div class="piece"><img src="img/salles/toilettage.webp" alt="" width="960" height="400">
-            <div class="habitant" style="--h:9cqw;--d:20cqw;--retard:-9s"><img src="img/animaux/chat.webp" alt=""></div></div>
-          <div class="piece"><img src="img/salles/cuisine.webp" alt="" width="960" height="400">
-            <div class="habitant" style="--h:11cqw;--d:16cqw;--retard:-6s"><img src="img/animaux/panda.webp" alt=""></div></div>
-          <div class="piece"><img src="img/salles/bain.webp" alt="" width="960" height="400">
-            <div class="habitant" style="--h:8cqw;--d:10cqw;--retard:-1s"><img src="img/animaux/loutre.webp" alt=""></div></div>
-          <div class="piece"><img src="img/salles/renard_double.webp" alt="" width="960" height="400">
-            <div class="habitant" style="--h:10cqw;--d:20cqw;--retard:-11s"><img src="img/animaux/renard.webp" alt=""></div></div>
-          <div class="piece"><img src="img/salles/jouets.webp" alt="" width="960" height="400">
-            <div class="habitant" style="--h:10cqw;--d:8cqw;--retard:-4s"><img src="img/animaux/chien.webp" alt=""></div></div>
-        </div>
-        <div class="trottoir"></div>
-        <img class="mascotte" src="img/animaux/girafe.webp" alt="">
-        <p class="bulle">Bienvenue à la coloc !</p>
       </div>
     </div>
+    <div class="rue" aria-hidden="true">
+      <img class="lampadaire" src="img/batiments/lampadaire.webp" alt="" width="120" height="434" style="left:4%">
+      <img class="lampadaire" src="img/batiments/lampadaire.webp" alt="" width="120" height="434" style="right:3%">
+      <div class="passants" id="passants"></div>
+    </div>
+    <div class="metro" aria-hidden="true"><img class="rame" src="img/batiments/rame.webp" alt="" width="1100" height="295"></div>
   </section>
 
   <!-- Le défilé des colocataires -->
@@ -91,18 +99,78 @@
     <div class="contenu">
       <div class="intro-section apparait">
         <span class="surtitre">Ils cherchent une chambre</span>
-        <h2 id="titre-colocs">Du hamster au dragon, <span data-especes>plus de 80</span> colocataires.</h2>
+        <h2 id="titre-colocs">Du hamster au dragon, <span data-especes>plus de 140</span> colocataires.</h2>
         <p>Chiens, capybaras, narvals, kitsunes, phénix… Chacun a son caractère, sa chambre décorée sur mesure et trois salles préférées. Les plus rares rapportent le plus de zolocs.</p>
       </div>
       <ul class="raretes" aria-label="Raretés">
-        <li style="--c: var(--commun)"><b data-rang="commun">15</b> communs</li>
-        <li style="--c: var(--insolite)"><b data-rang="peu_commun">34</b> insolites</li>
-        <li style="--c: var(--rare)"><b data-rang="rare">16</b> rares</li>
-        <li style="--c: var(--legendaire)"><b data-rang="legendaire">18</b> légendaires</li>
+        <li style="--c: var(--commun)"><b data-rang="commun">20</b> communs</li>
+        <li style="--c: var(--insolite)"><b data-rang="peu_commun">49</b> insolites</li>
+        <li style="--c: var(--rare)"><b data-rang="rare">35</b> rares</li>
+        <li style="--c: var(--legendaire)"><b data-rang="legendaire">26</b> légendaires</li>
+        <li style="--c: var(--rose-doux)"><b data-rang="mythique">15</b> mythiques</li>
       </ul>
     </div>
-    <div class="piste">
-      <ul class="cortege" id="cortege" aria-label="Quelques colocataires"></ul>
+    <div class="piste"><div class="cortege" id="cortege" aria-hidden="true"></div></div>
+  </section>
+
+  <!-- La Dinoloc : ouverte aux joueurs (niveau, prix et cadeau : DINO_* dans scripts/data.gd) -->
+  <section class="dinoloc" id="dinosaures" aria-labelledby="titre-dinos">
+    <div class="contenu">
+      <div class="annonce apparait">
+        <p class="tampon tampon--jade">Nouveau dans le jeu</p>
+        <h2 id="titre-dinos">Les dinosaures emménagent.</h2>
+        <p>Ils n'ont pas payé de loyer depuis 66 millions d'années. Construis-leur la <strong>Dinoloc</strong>, un bâtiment rien que pour eux, à droite de la coloc.</p>
+      </div>
+      <div class="batiment batiment--dinos">
+        <img class="toit" src="img/batiments/toit_dinos.webp" alt="" width="1500" height="337" loading="lazy">
+        <div class="murs"><div class="piece piece--hall" id="hall-dinos"><img src="img/salles/hall_dinos.webp" alt="La salle commune des dinosaures, avec sa cheminée-volcan, son nid de coussins et sa cascade" width="2300" height="479" loading="lazy"></div></div>
+      </div>
+      <ol class="cles">
+        <li class="apparait"><b>Niveau 60</b><span>La Dinoloc s'ouvre. Des empreintes apparaissent dans la rue un peu avant. Le chien dit que ce n'est pas lui.</span></li>
+        <li class="apparait"><b>100 millions de zolocs</b><span>Le prix du bâtiment. Il se commande dans l'onglet Agrandir.</span></li>
+        <li class="apparait"><b><img src="img/batiments/dinoloc.webp" alt="" width="160" height="160" loading="lazy">1 000 dinolocs offerts</b><span>La monnaie des dinosaures. Elle paie leurs chambres et leurs étages, et ne sert que là-bas.</span></li>
+      </ol>
+      <div class="rex">
+        <div class="piece" id="salle-rex"><img src="img/salles/tyrannosaure.webp" alt="Le canyon aux cascades du tyrannosaure" width="1100" height="600" loading="lazy"></div>
+        <div class="rex-texte apparait">
+          <h3>40 dinosaures à accueillir.</h3>
+          <p>Le compsognathus arrive en premier : il tient dans un panier à chat. Le tyrannosaure viendra plus tard. Il a demandé une chambre plus haute.</p>
+          <ul class="noms" aria-label="Quelques dinosaures">
+            <li>Vélociraptor</li><li>Tricératops</li><li>Stégosaure</li><li>Diplodocus</li><li>Ankylosaure</li><li>Spinosaure</li><li>Ptéranodon</li><li>Mosasaure</li><li>Brachiosaure</li><li>et 31 autres</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Le Monde perdu : pas encore ouvert (MONDE_ACTIF dans scripts/data.gd) ; à l'ouverture, changer « Bientôt dans le jeu » -->
+  <section class="monde" id="monde-perdu" aria-labelledby="titre-monde">
+    <div class="contenu">
+      <div class="annonce apparait">
+        <p class="tampon tampon--glace">Bientôt dans le jeu</p>
+        <h2 id="titre-monde">Le Monde perdu : il y a quelqu'un ?</h2>
+        <p>Au bout de la rue, un bâtiment est pris dans la glace. <strong>21 animaux disparus</strong> y dorment depuis très longtemps. Personne n'avait mis de réveil.</p>
+      </div>
+      <div class="degel">
+        <p class="degel-aide"><img src="img/batiments/buche.webp" alt="" width="160" height="160" loading="lazy"><span><b>Essaie : il te reste <span id="buches">10</span> bûches.</b> <span id="degel-etat" aria-live="polite">Touche une salle gelée pour la réchauffer.</span></span></p>
+        <div class="batiment batiment--perdu" id="perdu">
+          <div class="toits"><img class="toit" src="img/batiments/toit_perdu.webp" alt="" width="1500" height="398" loading="lazy"><img class="toit toit--gele" src="img/batiments/toit_perdu_gele.webp" alt="" width="1500" height="435" loading="lazy"></div>
+          <div class="murs">
+            <button type="button" class="piece gelee piece--3" data-animal="mammouth" data-nom="Le mammouth" data-cases="3"><img src="img/salles/mammouth.webp" alt="" width="1400" height="394" loading="lazy"></button>
+            <button type="button" class="piece gelee piece--1" data-animal="dodo" data-nom="Le dodo" data-cases="1"><img src="img/salles/dodo.webp" alt="" width="640" height="533" loading="lazy"></button>
+            <button type="button" class="piece gelee piece--1" data-animal="thylacine" data-nom="Le thylacine" data-cases="1"><img src="img/salles/thylacine.webp" alt="" width="640" height="533" loading="lazy"></button>
+            <button type="button" class="piece gelee piece--2" data-animal="smilodon" data-nom="Le tigre à dents de sabre" data-cases="2"><img src="img/salles/smilodon.webp" alt="" width="1000" height="416" loading="lazy"></button>
+            <button type="button" class="piece gelee piece--1 piece--castor" data-animal="castor_geant" data-nom="Le castor géant" data-cases="1"><img src="img/salles/castor_geant.webp" alt="" width="640" height="533" loading="lazy"></button>
+            <div class="piece piece--foyer"><img src="img/salles/hall_perdu.webp" alt="La salle commune du Monde perdu et son grand foyer" width="2000" height="417" loading="lazy"><i class="feu" aria-hidden="true"></i></div>
+          </div>
+        </div>
+      </div>
+      <ol class="cles cles--glace">
+        <li class="apparait"><b>Reviens, gagne des bûches</b><span>Tu en reçois à chacune de tes 5 premières connexions du jour. Elles t'attendent près du foyer.</span></li>
+        <li class="apparait"><b>Dégèle salle après salle</b><span>Une salle dégelée le reste, même si tu pars en vacances.</span></li>
+        <li class="apparait"><b>Réveille son habitant</b><span>Il s'installe et rapporte des zolocs. Commence par le dodo : il a assez attendu.</span></li>
+      </ol>
+      <p class="niveau-monde">Ouverture prévue au <b>niveau 90</b>. Le bâtiment gelé se laissera déjà voir dans la rue dès le niveau 75.</p>
     </div>
   </section>
 
@@ -127,7 +195,7 @@
           </ul>
         </div>
         <div class="scene" style="--lueur: rgba(255, 213, 74, 0.35)">
-          <div class="telephone" style="--penche: 4deg"><img src="img/ecrans/05_construction.webp" alt="Écran Construire : chambres du panda, du koala, de la tortue et de la girafe" width="600" height="1300" loading="lazy"></div>
+          <div class="telephone" style="--penche: 4deg"><img src="img/ecrans/05_construction.webp" alt="Écran Construire : chambres du panda, du koala, de la tortue et de la girafe" width="1000" height="2167" loading="lazy"></div>
           <img class="autocollant" src="img/animaux/elephant.webp" alt="" style="--h:150px; left:-4%; bottom:4%" loading="lazy">
         </div>
       </article>
@@ -136,7 +204,7 @@
         <div class="etage-texte">
           <p class="numero"><b>2</b>Prends soin</p>
           <h3>Chaque colocataire a ses petites manies.</h3>
-          <p>Un nom, une ancienneté qui monte, et <strong>trois salles préférées</strong>. Envoie-le jouer, se baigner ou faire la sieste : plus la salle est rare, plus le bonus est gros.</p>
+          <p>Un nom, une jauge de bonheur à remplir, et <strong>trois salles préférées</strong>. Envoie-le jouer, se baigner ou faire la sieste : plus la salle est rare, plus le bonus est gros.</p>
           <ul class="puces">
             <li>Des bulles d'envie à satisfaire</li>
             <li>Des colocataires qui se baladent pour de vrai</li>
@@ -144,7 +212,7 @@
           </ul>
         </div>
         <div class="scene" style="--lueur: rgba(255, 79, 154, 0.4)">
-          <div class="telephone" style="--penche: -5deg"><img src="img/ecrans/02_colocataire.webp" alt="Fiche de Cannelle, une chienne, avec son ancienneté et ses activités préférées" width="600" height="1300" loading="lazy"></div>
+          <div class="telephone" style="--penche: -5deg"><img src="img/ecrans/02_colocataire.webp" alt="Fiche de Cannelle, une chienne, avec ses activités préférées" width="1000" height="2167" loading="lazy"></div>
           <p class="pastille" style="right:2%; top:16%"><b>+25 %</b>de bonus en salle rare</p>
         </div>
       </article>
@@ -160,7 +228,7 @@
           </ul>
         </div>
         <div class="scene" style="--lueur: rgba(63, 230, 255, 0.35)">
-          <div class="telephone" style="--penche: 3deg"><img src="img/ecrans/03_nurserie.webp" alt="Écran de la nurserie avec les bébés possibles" width="600" height="1300" loading="lazy"></div>
+          <div class="telephone" style="--penche: 3deg"><img src="img/ecrans/03_nurserie.webp" alt="Écran de la nurserie avec les bébés possibles" width="1000" height="2167" loading="lazy"></div>
           <img class="autocollant" src="img/animaux/koala.webp" alt="" style="--h:120px; right:2%; bottom:8%" loading="lazy">
         </div>
       </article>
@@ -172,7 +240,7 @@
           <p>Accueille de nouveaux colocataires, ramasse tes zolocs, construis : <strong>chaque quête rapporte</strong> zolocs, globes et expérience pour débloquer les espèces suivantes.</p>
         </div>
         <div class="scene" style="--lueur: rgba(122, 92, 255, 0.5)">
-          <div class="telephone" style="--penche: -3deg"><img src="img/ecrans/04_quetes.webp" alt="Carnet de quêtes" width="600" height="1300" loading="lazy"></div>
+          <div class="telephone" style="--penche: -3deg"><img src="img/ecrans/04_quetes.webp" alt="Carnet de quêtes" width="1000" height="2167" loading="lazy"></div>
           <img class="autocollant" src="img/animaux/hibou.webp" alt="" style="--h:110px; left:6%; top:6%" loading="lazy">
         </div>
       </article>
@@ -275,7 +343,7 @@
           </ul>
         </div>
         <div class="scene" style="--lueur: rgba(255, 213, 74, 0.3)">
-          <div class="telephone" style="--penche: 4deg"><img src="img/ecrans/01_coloc.webp" alt="Une coloc complète vue de face, avec 44 colocataires" width="600" height="1300" loading="lazy"></div>
+          <div class="telephone" style="--penche: 4deg"><img src="img/ecrans/01_coloc.webp" alt="Une coloc complète vue de face, avec 44 colocataires" width="1000" height="2167" loading="lazy"></div>
           <p class="ticket" style="left:-2%; bottom:14%"><small>Code ami</small><b>K7Q2PZ</b></p>
         </div>
       </div>
@@ -307,8 +375,8 @@
         </li>
         <li class="promesse apparait" style="--accent: var(--rose-doux)">
           <span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></span>
-          <h3>En quatre langues</h3>
-          <p>Français, English, Español et Português.</p>
+          <h3>En 19 langues</h3>
+          <p>Français, English, Español, Português, Deutsch, Italiano, Polski, Türkçe… et 11 autres.</p>
         </li>
       </ul>
     </div>
@@ -344,6 +412,9 @@
 </footer>
 
 <script src="js/colocataires.js"></script>
+<script src="js/marches.js"></script>
+<script src="js/marche.js"></script>
+<script src="js/quartier.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
