@@ -10,6 +10,8 @@
   var DEMI_TOUR = 0.28;      // secondes
   var PAUSE = [0.8, 3.2];
   var CYCLES_MAX = 3;
+  var FOULEE_MIN = 0.8;      // salle étroite : foulée raccourcie au plus à 80 %, les pattes glissent à peine
+  var JEU = 0.01;            // arrondi toléré, en cycles : un trajet aller doit pouvoir se refaire au retour
   var PAS_DE_TEMPS_MAX = 0.1;
   var DENSITE_MAX = 2;
   var NOUVEL_ESSAI = 1500;   // millisecondes
@@ -98,10 +100,24 @@
     this.phase = (this.phase + px / this.foulee) % 1;
   };
 
+  // Une foulée entière doit tenir d'un côté au moins, sinon l'animal se retournerait sans fin sur place :
+  // au besoin il part du bord le plus proche, et sa foulée raccourcit un peu dans une salle étroite.
+  Animal.prototype.caler = function (largeur, marge) {
+    var libre = Math.max(0, largeur - 2 * marge);
+    this.x = Math.min(marge + libre, Math.max(marge, this.x));
+    if (libre < this.foulee && libre >= this.foulee * FOULEE_MIN) this.foulee = libre;
+    var gauche = this.x - marge;
+    if (Math.max(gauche, libre - gauche) < this.foulee) this.x = gauche < libre / 2 ? marge : marge + libre;
+    this.immobile = libre < this.foulee;   // pas la place : il reste sur sa pose d'arrêt
+    this.cale = true;
+  };
+
   // Dans une salle : quelques cycles entiers, une pause, un demi-tour quand la place manque.
   Animal.prototype.vivre = function (dt, largeur) {
     var marge = this.largeur / 2 + 2;
     if (this.x === null) this.x = marge + Math.max(0, largeur - 2 * marge) * (this.r.depart === undefined ? Math.random() : this.r.depart);
+    if (!this.cale) this.caler(largeur, marge);
+    if (this.immobile && this.regard === this.sens) return;
     if (this.regard !== this.sens) {
       var pas = 2 * dt / DEMI_TOUR * this.sens;
       this.regard = this.sens > 0 ? Math.min(1, this.regard + pas) : Math.max(-1, this.regard + pas);
@@ -118,7 +134,7 @@
     this.pause -= dt;
     if (this.pause > 0) return;
     var place = this.sens > 0 ? largeur - marge - this.x : this.x - marge;
-    var cycles = Math.floor(place / this.foulee);
+    var cycles = Math.floor(place / this.foulee + JEU);
     if (cycles < 1) { this.sens = -this.sens; this.pause = hasard(0.2, 0.8); return; }
     this.reste = this.foulee * Math.ceil(Math.random() * Math.min(cycles, CYCLES_MAX));
   };
@@ -154,7 +170,7 @@
     this.animaux.forEach(function (a) {
       a.mesurer(unite);
       if (a.x !== null && ancienne) a.x *= z.largeur / ancienne;
-      if (z.mode === "salle") { a.reste = 0; a.phase = 0; }
+      if (z.mode === "salle") { a.reste = 0; a.phase = 0; a.cale = false; }
     });
     if (this.mode !== "defile") return;
     this.longueur = 0;
