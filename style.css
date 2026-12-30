@@ -350,15 +350,25 @@ h2 {
 .salles { background: var(--nuit-2); overflow: hidden; }
 .salles .contenu { padding-bottom: 30px; }
 .salles-tete { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; }
-.fleches { display: flex; gap: 10px; }
+.fleches { display: flex; gap: 14px; padding-bottom: 6px; }
 .fleches button {
-  width: 54px; height: 54px; border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04); color: #fff;
-  font-size: 1.4rem; cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s var(--doux);
+  display: grid; place-items: center;
+  width: 58px; height: 58px; padding: 0; border: 0; border-radius: 50%;
+  background: linear-gradient(180deg, var(--rose-doux), var(--rose)); color: #fff;
+  box-shadow: 0 5px 0 var(--rose-fonce), 0 12px 24px rgba(255, 79, 154, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s var(--doux), box-shadow 0.15s var(--doux), opacity 0.2s, filter 0.2s;
 }
-.fleches button:hover { background: var(--rose); border-color: var(--rose); transform: scale(1.06); }
+.fleches svg {
+  width: 28px; height: 28px; fill: none; stroke: currentColor;
+  stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round;
+}
+@media (hover: hover) { .fleches button:not(:disabled):hover { filter: brightness(1.08); transform: translateY(-2px); } }
+.fleches button:not(:disabled):active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--rose-fonce), 0 6px 12px rgba(255, 79, 154, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+.fleches button:disabled { filter: grayscale(0.75); opacity: 0.4; cursor: default; }
 
 .ruban {
   display: flex; gap: 22px;
@@ -388,14 +398,14 @@ h2 {
   position: absolute; inset: auto 0 0 0;
   padding: 60px 24px 20px;
   background: linear-gradient(0deg, rgba(11, 10, 42, 0.92), transparent);
-  display: flex; align-items: end; justify-content: space-between; gap: 12px;
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 12px;
 }
 .salle b { font: 400 1.45rem / 1.1 var(--titre); }
 .salle span {
   flex: none;
   font-size: 0.85rem; font-weight: 600;
   padding: 5px 12px; border-radius: 999px;
-  background: rgba(63, 230, 255, 0.16); color: var(--cyan);
+  background: rgba(11, 10, 42, 0.72); color: var(--cyan);
 }
 
 /* ---------- Saisons ---------- */

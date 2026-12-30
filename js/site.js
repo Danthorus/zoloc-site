@@ -20,7 +20,18 @@
   function galerie() {
     var ruban = document.getElementById("ruban");
     if (!ruban) return;
-    document.querySelectorAll("[data-defile]").forEach(function (b) {
+    var boutons = document.querySelectorAll("[data-defile]");
+    // Au bout du ruban, la flèche qui ne mène nulle part s'éteint.
+    function etat() {
+      var fin = ruban.scrollWidth - ruban.clientWidth;
+      boutons.forEach(function (b) {
+        b.disabled = b.getAttribute("data-defile") < 0 ? ruban.scrollLeft < 8 : ruban.scrollLeft > fin - 8;
+      });
+    }
+    ruban.addEventListener("scroll", etat, { passive: true });
+    window.addEventListener("resize", etat);
+    etat();
+    boutons.forEach(function (b) {
       b.addEventListener("click", function () {
         var carte = ruban.querySelector(".salle");
         var pas = carte ? carte.getBoundingClientRect().width + 22 : 400;
